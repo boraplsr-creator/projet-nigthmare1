@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Project Nightmare — SmileWorks oyuncak fabrikasının karanlık sırlarını keşfet. Ücretsiz PC tarayıcı korku oyunu.">
+<title>PROJECT NIGHTMARE — Resmî Oyun Sayfası</title>
+<style>
+:root{--red:#f04444;--gold:#f4bd62;--ink:#08090d;--muted:#a6a7b0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#f4f4f5;font-family:Inter,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px,transparent 5px)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;position:relative;z-index:8}
+.brand{font-weight:1000;letter-spacing:2px}.brand b{color:var(--red)}.navlinks{display:flex;gap:28px;color:#c8c8ce;font-size:13px}.navlinks a:hover{color:white}
+.hero{min-height:690px;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:30px;position:relative;padding:65px 0 90px}
+.hero:after{content:"";position:absolute;width:550px;height:550px;right:0;top:35px;background:radial-gradient(circle,#a9161633,transparent 68%);pointer-events:none}
+.eyebrow{color:var(--gold);font:700 11px ui-monospace,monospace;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(54px,8vw,100px);line-height:.88;letter-spacing:-5px;margin:20px 0;text-shadow:0 8px 40px #000}
+h1 span{color:var(--red);display:block;text-shadow:0 0 34px #ef444455}
+.lead{max-width:510px;color:#c2c2ca;line-height:1.8;font-size:15px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{border:1px solid #ffffff26;padding:15px 21px;border-radius:5px;font-weight:900;font-size:12px;letter-spacing:1px;display:inline-flex;align-items:center;gap:12px;transition:.2s}
+.btn.primary{background:var(--red);border-color:var(--red);box-shadow:0 10px 35px #ef444433}.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
+.hero-art{height:470px;position:relative;perspective:900px}
+.factory{position:absolute;inset:25px 0 15px;border:1px solid #ffffff24;overflow:hidden;border-radius:8px;background:linear-gradient(180deg,#111827,#08090d 75%);box-shadow:0 30px 90px #000}
+.factory:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050609 0%,transparent 25%,transparent 75%,#050609),repeating-linear-gradient(90deg,transparent 0 80px,#ffffff0b 81px 83px),linear-gradient(0deg,#000 0%,transparent 55%);z-index:2}
+.factory .ceiling{position:absolute;top:0;left:8%;right:8%;height:90px;background:repeating-linear-gradient(90deg,#20232a 0 48px,#08090d 49px 57px);transform:perspective(220px) rotateX(-25deg);border-bottom:4px solid #4b2525}
+.factory .hall{position:absolute;left:15%;right:15%;top:85px;bottom:0;background:linear-gradient(90deg,#111827,#25232a 48%,#111827);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.factory .floor{position:absolute;bottom:0;left:0;right:0;height:42%;background:repeating-linear-gradient(90deg,transparent 0 90px,#ffffff12 91px 93px),linear-gradient(#22232a,#090a0e);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.neon{position:absolute;top:28%;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:5px;color:#ff5252;text-shadow:0 0 12px red,0 0 30px red;z-index:3;white-space:nowrap}
+.monster{position:absolute;z-index:3;bottom:17%;left:49%;transform:translateX(-50%);width:125px;height:210px;filter:drop-shadow(0 0 22px #a81717aa)}
+.monster .head{position:absolute;top:0;left:27px;width:72px;height:75px;border-radius:45% 45% 38% 38%;background:linear-gradient(120deg,#a72c36,#3a1018);border:2px solid #e45b5b}
+.monster .eye{position:absolute;top:27px;width:12px;height:18px;background:#fff4d0;border-radius:50%;box-shadow:0 0 15px #ff3838}.monster .eye.one{left:43px}.monster .eye.two{left:73px}
+.monster .body{position:absolute;top:67px;left:36px;width:56px;height:115px;border-radius:35% 35% 20% 20%;background:linear-gradient(90deg,#271018,#a22c38,#210b12)}
+.monster .arm{position:absolute;top:82px;width:18px;height:120px;border-radius:20px;background:#7c202c}.monster .arm.l{left:15px;transform:rotate(13deg)}.monster .arm.r{right:8px;transform:rotate(-18deg)}
+.lamp{position:absolute;width:10px;height:10px;border-radius:50%;background:#ff3535;box-shadow:0 0 25px 12px #ef222255;top:16%;left:22%}
+.lamp.two{left:auto;right:20%;top:24%;background:#ffc15c;box-shadow:0 0 25px 12px #ffb84c44}
+.art-label{position:absolute;z-index:4;bottom:18px;left:18px;font:10px ui-monospace,monospace;color:#f7c76b;letter-spacing:2px}
+.float-card{position:absolute;z-index:4;right:-10px;bottom:40px;background:#10131beF;border:1px solid #ffffff30;padding:15px 18px;border-radius:6px;box-shadow:0 15px 35px #000}
+.float-card strong{display:block;color:#fff;font-size:13px}.float-card small{color:#a8a8b2;font:10px ui-monospace,monospace}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #ffffff20;padding:24px 0;margin-bottom:90px}
+.stat{padding:5px 20px;border-right:1px solid #ffffff20}.stat:last-child{border:0}.stat strong{font-size:22px}.stat small{display:block;color:#92939c;font:10px ui-monospace,monospace;letter-spacing:1px;margin-top:6px}
+section{padding:35px 0 90px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+h2{font-size:clamp(28px,4vw,42px);margin:9px 0;letter-spacing:-1.5px}.section-head p{color:var(--muted);max-width:440px;font-size:13px;line-height:1.7}
+.gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:15px}
+.shot{height:255px;border:1px solid #ffffff20;border-radius:6px;overflow:hidden;position:relative;background:#151923}
+.shot:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#030407 0%,transparent 65%)}
+.shot .caption{position:absolute;z-index:2;bottom:17px;left:18px}.caption b{display:block;font-size:14px}.caption small{color:#b4b4bd;font:10px ui-monospace,monospace}
+.shot.factory-shot{background:radial-gradient(ellipse at 50% 35%,#8d302c 0,#35171c 24%,transparent 55%),repeating-linear-gradient(90deg,#171a22 0 35px,#28242a 36px 40px)}
+.shot.factory-shot:before{content:"";position:absolute;left:20%;right:20%;top:0;bottom:0;background:linear-gradient(90deg,#090b10,#4a2626 50%,#090b10);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.shot.grab-shot{background:radial-gradient(circle at 50% 48%,#123d64,#08121f 60%,#05070b)}.shot.grab-shot:before{content:"";position:absolute;width:150px;height:9px;background:#3da7ff;box-shadow:0 0 18px #249fff;left:12%;top:48%;transform:rotate(-17deg);border-radius:20px}.shot.grab-shot:after{background:linear-gradient(0deg,#030407,transparent 55%)}
+.shot.creature-shot{background:radial-gradient(ellipse at 50% 60%,#69212b,#170b12 65%,#050609)}.shot.creature-shot:before{content:"";position:absolute;width:110px;height:180px;left:calc(50% - 55px);top:35px;border-radius:45% 45% 15% 15%;background:linear-gradient(90deg,#220c14,#a8323e,#220c14);box-shadow:0 0 50px #c51d2b55}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{padding:24px;background:linear-gradient(145deg,#151821,#0b0d13);border:1px solid #ffffff18;border-radius:6px}.feature .ico{font-size:23px}.feature h3{font-size:15px;margin:14px 0 8px}.feature p{font-size:12px;color:#a8a9b2;line-height:1.7;margin:0}
+.download{background:radial-gradient(ellipse at 50% 0,#5a171b55,transparent 60%),#101117;border:1px solid #ffffff20;border-radius:8px;padding:48px;text-align:center}.download p{color:#b8b8c1;font-size:13px;line-height:1.8}.download .actions{justify-content:center}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.key{padding:14px;background:#11141b;border:1px solid #ffffff18;border-radius:5px;color:#b8b8c1;font-size:11px}.key kbd{display:inline-block;background:#282b35;color:white;padding:5px 8px;border-radius:3px;margin-right:8px;font-weight:900}
+footer{border-top:1px solid #ffffff18;padding:28px 0;color:#777984;font-size:11px;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:50px}.hero-art{height:360px}.stats{grid-template-columns:repeat(2,1fr);gap:15px}.stat:nth-child(2){border:0}.gallery{grid-template-columns:1fr}.shot{height:220px}.feature-grid{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,1fr)}.navlinks{gap:12px;font-size:11px}.download{padding:30px 18px}}
+@media(max-width:480px){.navlinks a:nth-child(2){display:none}h1{letter-spacing:-3px}.hero-art{height:300px}.float-card{right:5px}.stats{margin-bottom:50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="#">SMILEWORKS <b>/ NIGHTMARE</b></a><div class="navlinks"><a href="#oyun">OYUN</a><a href="#galeri">GÖRSELLER</a><a href="#ozellikler">ÖZELLİKLER</a><a href="#indir">İNDİR</a></div></nav>
+<main class="hero" id="oyun">
+<div><div class="eyebrow">SMILEWORKS TOY CO. • GİZLİ ARŞİV</div><h1>PROJECT <span>NIGHTMARE</span></h1>
+<p class="lead">Bir zamanlar neşeyle dolu olan oyuncak fabrikası artık sessiz. Terk edilmiş koridorlara gir, GrabPack cihazını kullan, gizli kayıtları bul ve karanlıkta hareket eden maskotların ardındaki sırrı çöz.</p>
+<div class="actions"><a class="btn primary" href="Project-Nightmare.html" download>⬇ OYUNU İNDİR <span>— ÜCRETSİZ</span></a><a class="btn" href="#galeri">OYUNU KEŞFET ↘</a></div>
+<p style="font:10px ui-monospace,monospace;color:#858792;margin-top:17px">PC • TARAYICIDA ÇALIŞIR • HTML DOSYASI</p></div>
+<div class="hero-art"><div class="factory"><div class="ceiling"></div><div class="hall"></div><div class="floor"></div><div class="neon">SMILEWORKS • PERSONEL DIŞI GİREMEZ</div><div class="lamp"></div><div class="lamp two"></div><div class="monster"><div class="head"></div><div class="eye one"></div><div class="eye two"></div><div class="body"></div><div class="arm l"></div><div class="arm r"></div></div><div class="art-label">KAMERA KAYDI 01 // SİNYAL ZAYIF</div></div><div class="float-card"><strong>TESİS DURUMU: KARANTİNA</strong><small>SON SİNYAL: 03:17 AM</small></div></div>
+</main>
+<div class="stats"><div class="stat"><strong>5</strong><small>TAM BÖLÜM</small></div><div class="stat"><strong>10</strong><small>MASKOT YARATIK</small></div><div class="stat"><strong>3D</strong><small>WEBGL GRAFİK</small></div><div class="stat"><strong>2</strong><small>GRABPACK ELİ</small></div></div>
+<section id="galeri"><div class="section-head"><div><div class="eyebrow">TESİSTEN GÖRÜNTÜLER</div><h2>Fabrikanın içine göz at.</h2></div><p>Aşağıdaki paneller oyunun atmosferini anlatan tanıtım görselleridir; gerçek oyun ekran görüntüsü oldukları iddia edilmez.</p></div>
+<div class="gallery"><div class="shot factory-shot"><div class="caption"><b>Terk Edilmiş Üretim Hattı</b><small>SEKTÖR 01 • ÜRETİM</small></div></div><div class="shot grab-shot"><div class="caption"><b>Çift Elli GrabPack</b><small>EKİPMAN • ETKİLEŞİM</small></div></div><div class="shot creature-shot"><div class="caption"><b>Maskotlar Karanlıkta</b><small>TEHDİT • HAREKET ALGILANDI</small></div></div></div></section>
+<section id="ozellikler"><div class="section-head"><div><div class="eyebrow">OYUN SİSTEMLERİ</div><h2>Sadece kaçmak yetmez.</h2></div><p>Çevreyi incele, ekipmanını doğru zamanda kullan ve fabrikanın kayıtlarında saklanan hikâyeyi birleştir.</p></div>
+<div class="feature-grid"><article class="feature"><div class="ico">🧤</div><h3>Çift Elli GrabPack</h3><p>Sol ve sağ elini kullanarak hedeflere uzan, etkileşim kur ve bulmacaları çöz.</p></article><article class="feature"><div class="ico">🧸</div><h3>10 Maskot Yaratık</h3><p>Barnaby, Snuggles, Jingles ve diğer maskotları yaratık koleksiyonunda incele.</p></article><article class="feature"><div class="ico">📼</div><h3>Gizli Arşiv</h3><p>Belgeleri ve kayıtları toplayarak SmileWorks fabrikasının hikâyesini keşfet.</p></article><article class="feature"><div class="ico">⚡</div><h3>Elektrik ve Yetenekler</h3><p>Enerji sistemlerini kullan, GrabPack modüllerini değiştir ve doğru ekipmanı seç.</p></article><article class="feature"><div class="ico">🎮</div><h3>3D Birinci Şahıs</h3><p>WebGL tabanlı 3D sahnede fabrikayı keşfet; grafik ayarlarını bilgisayarına göre düzenle.</p></article><article class="feature"><div class="ico">💾</div><h3>İlerleme Kaydı</h3><p>Bölüm ilerlemesi, açılan modüller ve ayarlar tarayıcıda yerel olarak saklanır.</p></article></div></section>
+<section><div class="section-head"><div><div class="eyebrow">KONTROLLER</div><h2>Kontrolü eline al.</h2></div></div><div class="controls"><div class="key"><kbd>W A S D</kbd> Hareket</div><div class="key"><kbd>SHIFT</kbd> Koş</div><div class="key"><kbd>CTRL / C</kbd> Çömel</div><div class="key"><kbd>F</kbd> Fener</div><div class="key"><kbd>E</kbd> Etkileşim</div><div class="key"><kbd>Sol / Sağ Tık</kbd> GrabPack</div><div class="key"><kbd>R</kbd> Elleri geri çağır</div><div class="key"><kbd>ESC</kbd> Duraklat</div></div></section>
+<section id="indir"><div class="download"><div class="eyebrow">GİRİŞ İZNİ VERİLDİ</div><h2>Fabrikaya girmeye hazır mısın?</h2><p>Oyunu tek HTML dosyası olarak indir. Dosyayı bilgisayarına kaydet, ardından Chrome, Edge veya Opera ile aç.<br>3D motorun yüklenmesi için internet bağlantısı gerekir.</p><div class="actions"><a class="btn primary" href="Project-Nightmare.html" download>⬇ PROJECT NIGHTMARE'ı İNDİR</a></div><p style="font-size:10px">Dosya: Project-Nightmare.html • Ücretsiz • Windows / macOS</p></div></section>
+<footer><span>© 2026 PROJECT NIGHTMARE • SMILEWORKS ARCHIVE</span><span>Bağımsız hayran yapımı oyun sayfası tasarımı</span></footer>
+</div>
+</body></html>
